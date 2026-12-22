@@ -1,5 +1,5 @@
--- Rolls back 20261223000100_org_roles_expand.sql.
--- Order: roll back 000300 and 000200 first, and point the frontend at "server".
+-- Rolls back 20261222195618_org_roles_expand.sql.
+-- Order: roll back signup_role_guard and workflow_functions_v2 first, and point the frontend at "server".
 -- Run in one transaction (psql -1, or a single execute call).
 --
 -- What it keeps: all projects, milestones, updates, users, and the legacy

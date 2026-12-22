@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 DB=constructrack_migration_test
-WAVE2=(20261223000100_org_roles_expand 20261223000200_workflow_functions_v2 20261223000300_signup_role_guard)
+WAVE2=(20261222195618_org_roles_expand 20261222195708_workflow_functions_v2 20261222195710_signup_role_guard)
 OUT=$(mktemp -d); trap 'rm -rf "$OUT"' EXIT
 
 q()     { psql -X -q -v ON_ERROR_STOP=1 -d "$DB" "$@"; }

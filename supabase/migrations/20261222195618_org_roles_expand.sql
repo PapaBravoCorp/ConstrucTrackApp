@@ -1,7 +1,7 @@
 -- =============================================================
--- 20261223000100_org_roles_expand.sql — Wave 2A, part 1 of 3 (EXPAND)
+-- 20261222195618_org_roles_expand.sql — Wave 2A, part 1 of 3 (EXPAND)
 -- Organizations, organization roles, project roles, capabilities.
--- Design: ROLE_MODEL.md. Rollback: supabase/rollbacks/20261223000100_org_roles_expand.down.sql
+-- Design: ROLE_MODEL.md. Rollback: supabase/rollbacks/20261222195618_org_roles_expand.down.sql
 --
 -- The deployed "server" function keeps working unchanged:
 --   * legacy columns/tables (profiles.role, projects.manager_id,

@@ -1,4 +1,4 @@
--- Rolls back 20261223000200_workflow_functions_v2.sql. No data is affected.
+-- Rolls back 20261222195708_workflow_functions_v2.sql. No data is affected.
 -- Point the frontend back at "server" first: server-v2 calls these functions.
 -- Run in one transaction (psql -1, or a single execute call).
 

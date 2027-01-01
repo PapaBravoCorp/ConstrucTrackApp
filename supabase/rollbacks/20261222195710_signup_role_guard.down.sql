@@ -1,4 +1,4 @@
--- Rolls back 20261223000300_signup_role_guard.sql.
+-- Rolls back 20261222195710_signup_role_guard.sql.
 -- WARNING: reopens S-4 (sign-up metadata decides the role). Keep public
 -- sign-up OFF in Supabase Auth while this is rolled back.
 -- Run in one transaction (psql -1, or a single execute call).

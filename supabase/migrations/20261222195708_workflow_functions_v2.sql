@@ -1,8 +1,8 @@
 -- =============================================================
--- 20261223000200_workflow_functions_v2.sql — Wave 2A, part 2 of 3
+-- 20261222195708_workflow_functions_v2.sql — Wave 2A, part 2 of 3
 -- New workflow functions, authorized through project_capabilities().
 -- The existing functions stay in place for the deployed backend.
--- Rollback: supabase/rollbacks/20261223000200_workflow_functions_v2.down.sql
+-- Rollback: supabase/rollbacks/20261222195708_workflow_functions_v2.down.sql
 --
 -- Differences from the originals:
 --   * permission comes from capabilities, so several managers, directors

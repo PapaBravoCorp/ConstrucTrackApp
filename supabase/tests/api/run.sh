@@ -11,7 +11,8 @@ psql -X -q -d postgres -c "DROP DATABASE IF EXISTS $DB" -c "CREATE DATABASE $DB"
 q -f tests/00_supabase_stub.sql
 for f in migrations/0*.sql migrations/20261122*.sql; do q -1 -f "$f" >/dev/null 2>&1; done
 q -f tests/01_live_drift.sql; q -f tests/02_legacy_seed.sql >/dev/null
-for f in $(ls migrations/2026*.sql | grep -v 20261122); do q -1 -f "$f" 2>/dev/null; done
+# Every timestamped migration after Wave 1, whatever the year
+for f in $(ls migrations/2[0-9]*.sql | grep -v /20261122); do q -1 -f "$f" 2>/dev/null; done
 
 LOG=$(mktemp)
 PGRST_DB_URI="postgresql:///$DB" PGRST_DB_SCHEMAS=public PGRST_DB_ANON_ROLE=anon PGRST_JWT_SECRET=$SECRET \

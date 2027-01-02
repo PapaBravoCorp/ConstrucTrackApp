@@ -1,9 +1,9 @@
 -- =============================================================
--- 20261223010000_rate_limits.sql — Wave 2B
+-- 20270102160749_rate_limits.sql — Wave 2B
 -- Atomic rate limiting for server-v2 (S-14). The old limiter reads, adds one
 -- and writes back in separate steps, so parallel requests slip through, and
 -- it needs kv_store_9bb778f6, a table that no migration creates.
--- Rollback: supabase/rollbacks/20261223010000_rate_limits.down.sql
+-- Rollback: supabase/rollbacks/20270102160749_rate_limits.down.sql
 -- =============================================================
 
 CREATE TABLE public.rate_limits (

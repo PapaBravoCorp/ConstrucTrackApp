@@ -1,4 +1,4 @@
--- Rolls back 20261223010000_rate_limits.sql. Only counters are lost.
+-- Rolls back 20270102160749_rate_limits.sql. Only counters are lost.
 -- Delete the server-v2 function (or stop using it) first: it needs this.
 -- Run in one transaction (psql -1, or a single execute call).
 

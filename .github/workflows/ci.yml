@@ -22,7 +22,7 @@ jobs:
       - run: npx vite build
 
   database:
-    name: Migrations up, down, up
+    name: Database and API tests
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -46,3 +46,14 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-17
           echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
       - run: supabase/tests/run.sh
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Install PostgREST (the API layer Supabase uses)
+        run: |
+          curl -fsSL -o /tmp/pgrst.tar.xz https://github.com/PostgREST/postgrest/releases/download/v13.0.4/postgrest-v13.0.4-linux-static-x86-64.tar.xz
+          echo "a0052c8d4726f52349e0298f98da51140ef4941855548590ee88331afa617811  /tmp/pgrst.tar.xz" | sha256sum -c -
+          tar xf /tmp/pgrst.tar.xz -C /tmp
+      - run: supabase/tests/api/run.sh
+        env:
+          POSTGREST: /tmp/postgrest

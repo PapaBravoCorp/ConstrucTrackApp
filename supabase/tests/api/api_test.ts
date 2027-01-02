@@ -208,6 +208,22 @@ Deno.test({ name: "server-v2", sanitizeOps: false, sanitizeResources: false }, a
     assertEquals(seen.milestones[0].thumbnail_url, "http://x/approved.jpg", "not the unapproved photo");
     assertEquals(seen.milestones[1].status, "In Progress", "a rejection is not revealed");
     assertEquals(seen.capabilities, ["project.view.filtered"]);
+    // Every status: reviews stay internal, stopped work is not passed off as progress
+    const shown = {
+      "Pending": "Pending", "In Progress": "In Progress", "Under Review": "In Progress", "Rejected": "In Progress",
+      "Reopened": "In Progress", "Blocked": "On Hold", "Completed": "Completed", "Cancelled": "Cancelled",
+    };
+    for (const [real, expected] of Object.entries(shown)) {
+      await sql`UPDATE milestones SET status = ${real}::milestone_status_enum, due_date = '2020-01-01' WHERE id = ${M12}`;
+      for (const path of [`/api/projects/${P1}`, `/api/milestones/${P1}`]) {
+        const { raw, body } = await call("viewer", "GET", path);
+        const m = (body.data.milestones ?? body.data).find((x: { id: string }) => x.id === M12);
+        assertEquals(m.status, expected, `${path}: ${real}`);
+        assertEquals(m.schedule_status, ["Completed", "Cancelled"].includes(real) ? "ON_TRACK" : "DELAYED", `${real}: a late milestone`);
+        assert(!raw.includes("Blocked"), path);
+      }
+    }
+    await sql`UPDATE milestones SET due_date = NULL WHERE id = ${M12}`;
     // The team does see all of it
     const team = await call("engineer", "GET", `/api/projects/${P1}`);
     for (const s of ["SECRET-note", "SECRET-reason", "SECRET-pending"]) assert(team.raw.includes(s), s);

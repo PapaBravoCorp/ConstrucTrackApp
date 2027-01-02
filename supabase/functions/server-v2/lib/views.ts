@@ -42,16 +42,20 @@ export function teamView(p: Row, can: Set<Capability>) {
   };
 }
 
-/** Statuses that would reveal a review in progress or a rejection. */
-const HIDDEN_STATUS = new Set(["Under Review", "Rejected", "Reopened", "Blocked"]);
+/**
+ * Statuses a viewer sees under another name. Reviews and rejections are
+ * internal. Stopped work is not hidden: it shows as On Hold, without a reason.
+ */
+const VIEWER_STATUS: Record<string, string> = {
+  "Under Review": "In Progress", "Rejected": "In Progress", "Reopened": "In Progress", "Blocked": "On Hold",
+};
 
 export function viewerMilestone(m: Row) {
   const approved = (m.updates ?? []).filter((u: Row) => u.review_status === "approved").sort(byTime);
-  const status = HIDDEN_STATUS.has(m.status) ? "In Progress" : m.status;
   return {
     id: m.id, project_id: m.project_id, name: m.name, weight: m.weight, percent_done: m.percent_done,
-    sort_order: m.sort_order, status, start_date: m.start_date, due_date: m.due_date, created_at: m.created_at,
-    schedule_status: computeScheduleStatus((status ?? "Pending") as MilestoneStatus, m.due_date ?? null),
+    sort_order: m.sort_order, status: VIEWER_STATUS[m.status] ?? m.status, start_date: m.start_date, due_date: m.due_date, created_at: m.created_at,
+    schedule_status: computeScheduleStatus((m.status ?? "Pending") as MilestoneStatus, m.due_date ?? null),
     // The stored values change on submission, before approval, so derive them.
     last_update: approved.at(-1)?.reviewed_at ?? approved.at(-1)?.created_at ?? null,
     thumbnail_url: approved.findLast((u: Row) => u.photo_urls?.length)?.photo_urls[0] ?? null,
